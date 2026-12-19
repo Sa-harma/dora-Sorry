@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hey, Khushali... 💙</title>
+  <style>
+    /* Reset & Base Styles */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-color: #f7fcff;
+      --dot-color: #e0f2fe;
+      --primary-blue: #0077b6;
+      --btn-blue: #1496cf;
+      --btn-blue-shadow: #0b72a1;
+      --light-blue-bg: #eef9ff;
+      --light-blue-border: #9bdcf8;
+      --soft-pink-bg: #fff5f8;
+      --soft-pink-border: #ffb3c6;
+      --btn-pink: #ff6b93;
+      --btn-pink-shadow: #e04d76;
+      --text-dark: #1d3557;
+      --text-muted: #5c758e;
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg-color);
+      background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    /* Main Centered Container */
+    .container {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+    }
+
+    /* Page Transitions */
+    .page {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .page.active {
+      display: block;
+      animation: fadeSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Cute Doraemon-style Icon Wrapper */
+    .dora-icon-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid #bce8fc;
+      box-shadow: 0 8px 24px rgba(20, 150, 207, 0.18), 0 0 0 6px rgba(188, 232, 252, 0.25);
+      margin-bottom: 22px;
+      animation: floatGentle 3.5s ease-in-out infinite;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Pill Badge */
+    .badge {
+      display: inline-block;
+      background: #ffffff;
+      color: var(--primary-blue);
+      border: 1.5px solid var(--light-blue-border);
+      border-radius: 9999px;
+      padding: 6px 18px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(0, 119, 182, 0.08);
+    }
+
+    /* Typography */
+    h1 {
+      font-size: clamp(2rem, 6vw, 2.75rem);
+      font-weight: 800;
+      color: var(--primary-blue);
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: clamp(1.75rem, 5vw, 2.35rem);
+      font-weight: 800;
+      color: var(--primary-blue);
+      margin-bottom: 22px;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    p {
+      font-size: clamp(0.98rem, 2.8vw, 1.08rem);
+      color: var(--text-dark);
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .text-left {
+      text-align: left;
+    }
+
+    /* Dashed Cards */
+    .card {
+      border-radius: 26px;
+      padding: 28px 30px;
+      margin: 22px 0 28px;
+      text-align: left;
+      box-shadow: 0 8px 24px rgba(29, 53, 87, 0.04);
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .card-pink {
+      background-color: var(--soft-pink-bg);
+      border: 2px dashed var(--soft-pink-border);
+    }
+
+    .card-blue {
+      background-color: var(--light-blue-bg);
+      border: 2px dashed var(--light-blue-border);
+    }
+
+    .highlight-blue {
+      color: var(--primary-blue);
+      font-weight: 700;
+    }
+
+    /* Polaroid Photo Frame (Page 4) */
+    .polaroid {
+      background: #ffffff;
+      padding: 16px 16px 26px;
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(0, 119, 182, 0.12), 0 2px 8px rgba(0, 0, 0, 0.05);
+      max-width: 390px;
+      margin: 12px auto 22px;
+      transform: rotate(-1.2deg);
+      transition: transform 0.3s ease;
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.015);
+    }
+
+    .photo-box {
+      width: 100%;
+      aspect-ratio: 4 / 4.2;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #f0f9ff;
+      border: 2px dashed #bce8fc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .photo-fallback .icon {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .polaroid-caption {
+      margin-top: 16px;
+      margin-bottom: 0;
+      font-size: 0.98rem;
+      color: var(--text-dark);
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    .upload-wrap {
+      margin-bottom: 24px;
+    }
+
+    .upload-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+      background: #ffffff;
+      border: 1.5px solid var(--light-blue-border);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .upload-label:hover {
+      background: var(--light-blue-bg);
+    }
+
+    #photoInput {
+      display: none;
+    }
+
+    /* Signature */
+    .signature {
+      margin: 18px 0 24px;
+    }
+
+    .signature p {
+      color: var(--primary-blue);
+      font-weight: 800;
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      border-radius: 9999px;
+      padding: 13px 26px;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #1ea7e1 0%, var(--btn-blue) 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 0 var(--btn-blue-shadow), 0 8px 18px rgba(20, 150, 207, 0.25);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.04);
+    }
+
+    .btn-primary:active {
+      box-shadow: 0 2px 0 var(--btn-blue-shadow), 0 4px 10px rgba(20, 150, 207, 0.2);
+    }
+
+    .btn-back {
+      background: #eaf7ff;
+      color: var(--primary-blue);
+      border: 2px solid var(--light-blue-border);
+      box-shadow: 0 3px 0 #bce8fc;
+      padding: 11px 22px;
+    }
+
+    .btn-back:hover {
+      background: #dff3ff;
+    }
+
+    .btn-back:active {
+      box-shadow: 0 1px 0 #bce8fc;
+    }
+
+    .btn-pink {
+      background: linear-gradient(180deg, #ff85a7 0%, var(--btn-pink) 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 0 var(--btn-pink-shadow), 0 8px 18px rgba(255, 107, 147, 0.28);
+    }
+
+    .btn-pink:hover {
+      filter: brightness(1.04);
+    }
+
+    .btn-pink:active {
+      box-shadow: 0 2px 0 var(--btn-pink-shadow);
+    }
+
+    /* Footer Muted Text */
+    .footer-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      margin-bottom: 0;
+    }
+
+    /* Subtle Page Dots Indicator */
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 26px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #cdebf9;
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      width: 22px;
+      border-radius: 999px;
+      background: var(--btn-blue);
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 480px) {
+      .card {
+        padding: 22px 18px;
+        border-radius: 22px;
+      }
+
+      .btn {
+        width: 100%;
+        padding: 13px 20px;
+      }
+
+      .btn-row {
+        flex-direction: column-reverse;
+        width: 100%;
+      }
+
+      .btn-row.single {
+        flex-direction: column;
+      }
+
+      .btn-row .btn-back {
+        width: auto;
+        min-width: 140px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+
+    <!-- ==================== PAGE 1: WELCOME ==================== -->
+    <section id="page-1" class="page active" aria-label="Welcome">
+      <!-- Cute Doraemon-style Inline SVG Icon -->
+      <div class="dora-icon-wrap" aria-hidden="true">
+        <svg width="88" height="88" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Blue Outer Head -->
+          <circle cx="50" cy="50" r="46" fill="#0d94d2" />
+          <!-- White Inner Face -->
+          <ellipse cx="50" cy="57" rx="34" ry="29" fill="#ffffff" />
+          <!-- Eyes -->
+          <circle cx="38" cy="48" r="3.6" fill="#2c3e50" />
+          <circle cx="62" cy="48" r="3.6" fill="#2c3e50" />
+          <!-- Cute Nose -->
+          <circle cx="50" cy="58" r="6.5" fill="#f05a78" />
+          <!-- Golden Bell -->
+          <ellipse cx="50" cy="83" rx="11" ry="8" fill="#ffc83d" stroke="#d99600" stroke-width="2" />
+          <circle cx="50" cy="83" r="2.2" fill="#8a5a00" />
+        </svg>
+      </div>
+
+      <div>
+        <span class="badge">A special message for my Bubu</span>
+      </div>
+
+      <h1>Hey, Khushali... 💙</h1>
+
+      <p>My Dora, my Bubu, my little hippo motki... I made this little place just for you.</p>
+      <p>Before anything else, will you give your Noddy a few moments to say what is in his heart?</p>
+
+      <div class="btn-row single" style="margin-top: 28px;">
+        <button class="btn btn-primary" onclick="goToPage(2)">Open your surprise ✨</button>
+      </div>
+
+      <p class="footer-note">Take your time. There's no pressure. Just my honest words.</p>
+    </section>
+
+    <!-- ==================== PAGE 2: APOLOGY ==================== -->
+    <section id="page-2" class="page" aria-label="Apology">
+      <h2>First, I am truly sorry. 🥺</h2>
+
+      <div class="card card-pink">
+        <p>I'm truly sorry for how I've been acting over these past 7 days of fighting, and especially for the hurtful things I said to you. You didn't deserve that.</p>
+        <p>Telling you that you forgot me, that I'm not your priority, or getting upset when you came online without replying was unfair of me. Sometimes a text doesn't carry the tone or bandwidth someone has, and when one of us goes quiet, silence turns into misunderstandings because we can't hear each other's voice or explain things calmly.</p>
+        <p>I was scared of losing you, and I overreacted. That explains what was going on inside me, but it doesn't excuse how I behaved. I should have communicated gently instead of letting fear and frustration speak for me.</p>
+        <p>I never wanted to hurt you or push you away, Bubu. I'm genuinely sorry, and I want to do much better with you going forward.</p>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-back" onclick="goToPage(1)">← Back</button>
+        <button class="btn btn-primary" onclick="goToPage(3)">There's more I want you to know →</button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: YOU MATTER ==================== -->
+    <section id="page-3" class="page" aria-label="You Matter">
+      <h2>You matter so much to me. 💗</h2>
+
+      <p>You are my first priority, and I want you to feel safe, respected, heard, and happy with me.</p>
+      <p>I care about you deeply. I don't want arguments or misunderstandings to make you doubt how much you mean to me. I want to stand by you, support you, and show you through my actions—not just words—that you can count on me.</p>
+      <p>I don't want to lose what we have. I want to keep choosing us, while also giving you the space and respect you need.</p>
+
+      <div class="card card-blue">
+        <p><strong>My promise:</strong> I'll ask instead of assuming, listen instead of reacting, and talk things through with you when something feels wrong.</p>
+        <p>Let's not let a message or a misunderstanding speak louder than our care for each other.</p>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-back" onclick="goToPage(2)">← Back</button>
+        <button class="btn btn-primary" onclick="goToPage(4)">A little trip down our memories 📷</button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: MEMORIES (1 PHOTO) ==================== -->
+    <section id="page-4" class="page" aria-label="Our Memory">
+      <h2>One of my favorite memories. 📷</h2>
+
+      <div class="polaroid">
+        <div class="photo-box">
+          <!-- Put your photo in the same folder as index.html and name it photo.jpg -->
+          <img id="memoryImg" src="photo.jpg" alt="Our Memory" onerror="handleImageError()" />
+          <div id="photoFallback" class="photo-fallback">
+            <div class="icon">📸</div>
+            <strong>Our Favorite Photo</strong>
+            <p style="font-size: 0.85rem; margin-top: 6px; margin-bottom: 0;">
+              Add a file named <code>photo.jpg</code> next to <code>index.html</code> on GitHub, or preview one below!
+            </p>
+          </div>
+        </div>
+        <p class="polaroid-caption">
+          No matter how tough a week gets, this is the feeling I always want to come back to.
+        </p>
+      </div>
+
+      <div class="upload-wrap">
+        <label class="upload-label" for="photoInput">
+          🖼️ Upload / Change Photo (Preview)
+        </label>
+        <input type="file" id="photoInput" accept="image/*" />
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-back" onclick="goToPage(3)">← Back</button>
+        <button class="btn btn-primary" onclick="goToPage(5)">One last thing →</button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: THREE MONTHS OF US ==================== -->
+    <section id="page-5" class="page" aria-label="Three Months of Us">
+      <!-- Cute Doraemon-style Inline SVG Icon -->
+      <div class="dora-icon-wrap" aria-hidden="true">
+        <svg width="88" height="88" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="46" fill="#0d94d2" />
+          <ellipse cx="50" cy="57" rx="34" ry="29" fill="#ffffff" />
+          <circle cx="38" cy="48" r="3.6" fill="#2c3e50" />
+          <circle cx="62" cy="48" r="3.6" fill="#2c3e50" />
+          <circle cx="50" cy="58" r="6.5" fill="#f05a78" />
+          <ellipse cx="50" cy="83" rx="11" ry="8" fill="#ffc83d" stroke="#d99600" stroke-width="2" />
+          <circle cx="50" cy="83" r="2.2" fill="#8a5a00" />
+        </svg>
+      </div>
+
+      <h2>Three months of us. 💙</h2>
+
+      <p>On the 23rd, we completed three months of togetherness. Three months of learning each other, making memories, smiling, and sometimes figuring things out the hard way.</p>
+      <p>I don't want one difficult chapter to define our story. If you're ready, I'd love for us to leave these arguments behind, learn from them, and begin again with more patience and understanding.</p>
+
+      <div class="card card-pink">
+        <p>My little Dora, my Bubu... please forgive me. I want my little Doru and Noddu moments back. 😭</p>
+        <p>My judge, I surrender myself! I leave my case in front of you. The final decision is yours, and I'll respect your feelings and your time.</p>
+        <p class="highlight-blue">Can we start fresh, together? ❤️</p>
+      </div>
+
+      <div class="signature">
+        <p>With all my love,</p>
+        <p>Your Saksham (Noddy) 💙</p>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-back" onclick="goToPage(4)">← Memories</button>
+        <button class="btn btn-pink" onclick="goToPage(1)">Read it again ↺</button>
+      </div>
+
+      <p class="footer-note">Whatever you feel, I'll listen. You don't have to answer right away.</p>
+    </section>
+
+    <!-- Progress Indicator Dots -->
+    <div class="dots" aria-hidden="true">
+      <span class="dot active" id="dot-1"></span>
+      <span class="dot" id="dot-2"></span>
+      <span class="dot" id="dot-3"></span>
+      <span class="dot" id="dot-4"></span>
+      <span class="dot" id="dot-5"></span>
+    </div>
+
+  </main>
+
+  <script>
+    // Navigate smoothly between the 5 pages
+    function goToPage(pageNumber) {
+      const pages = document.querySelectorAll('.page');
+      const dots = document.querySelectorAll('.dot');
+
+      pages.forEach((page) => page.classList.remove('active'));
+      dots.forEach((dot) => dot.classList.remove('active'));
+
+      const targetPage = document.getElementById('page-' + pageNumber);
+      const targetDot = document.getElementById('dot-' + pageNumber);
+
+      if (targetPage) {
+        targetPage.classList.add('active');
+      }
+      if (targetDot) {
+        targetDot.classList.add('active');
+      }
+
+      // Smoothly scroll back to top on mobile when changing pages
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Show fallback UI if photo.jpg is not found yet
+    function handleImageError() {
+      const img = document.getElementById('memoryImg');
+      const fallback = document.getElementById('photoFallback');
+      if (img) img.style.display = 'none';
+      if (fallback) fallback.style.display = 'flex';
+    }
+
+    // Allow instant local photo preview using FileReader
+    document.getElementById('photoInput').addEventListener('change', function (event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = document.getElementById('memoryImg');
+        const fallback = document.getElementById('photoFallback');
+        img.src = e.target.result;
+        img.style.display = 'block';
+        fallback.style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    });
+  </script>
+
+</body>
+</html>
